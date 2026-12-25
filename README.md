@@ -193,88 +193,81 @@ employee-management-system/
 ### Prerequisites
 
 - Python 3.12 or later
-- Node.js and npm
+- Node.js 20 or later and npm
 - Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-
-cd employee-management-system
+git clone --branch backend https://github.com/Omugale09/Employee-Management-System.git
+cd Employee-Management-System
 ```
 
-### 2. Backend Setup
+### 2. Start the Backend
 
-Navigate to the backend directory:
+On Linux/macOS:
 
 ```bash
 cd backend
-```
-
-Create a virtual environment:
-
-```bash
-python3 -m venv ../.venv
-```
-
-Activate the virtual environment on Linux/macOS:
-
-```bash
+python3.12 -m venv ../.venv
 source ../.venv/bin/activate
+python -m pip install -r requirements.txt
+if [ ! -f .env ]; then cp .env.example .env; fi
 ```
 
-On Windows:
+On Windows PowerShell:
 
 ```powershell
-..\.venv\Scripts\activate
+cd backend
+py -3.12 -m venv ..\.venv
+..\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Install the dependencies:
+Set `SECRET_KEY` in `backend/.env` to a private random value. Generate one with:
 
 ```bash
-pip install -r requirements.txt
+python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-Configure the required environment variables according to your backend configuration.
-
-Start the FastAPI server:
+Start the API from the `backend` directory:
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Backend URL:
+The backend creates its local SQLite database at `backend/ems.db`. To create the first administrator, open another terminal, activate the same virtual environment, and run:
 
-http://localhost:8000
+```bash
+cd backend
+source ../.venv/bin/activate
+python create_admin.py
+```
 
-Swagger API documentation:
+### 3. Start the Frontend
 
-http://localhost:8000/docs
-
-### 3. Frontend Setup
-
-Open another terminal:
+In a second terminal, on Linux/macOS:
 
 ```bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the React development server:
-
-```bash
+npm ci
+if [ ! -f .env ]; then cp .env.example .env; fi
 npm run dev
 ```
 
-Frontend URL:
+On Windows PowerShell:
 
-http://localhost:5173
+```powershell
+cd frontend
+npm ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+npm run dev
+```
+
+Open the frontend at http://localhost:5173. The API is at http://127.0.0.1:8000, with interactive documentation at http://127.0.0.1:8000/docs.
+
+Local `.env` files, SQLite databases, Python caches, virtual environments, and frontend build/dependency folders are excluded from Git. Never commit real credentials or employee data.
 
 ## 🔗 API Documentation
 
